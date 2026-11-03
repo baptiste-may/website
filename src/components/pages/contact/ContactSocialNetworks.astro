@@ -1,5 +1,5 @@
 ---
-import { Share2 } from "@lucide/astro";
+import { Icon } from "astro-icon/components";
 import { sanityClient } from "sanity:client";
 
 import { CONTACT_LINKS_QUERY } from "@/queries/contact";
@@ -39,7 +39,7 @@ const linksWithIcons: ContactLinkWithMask[] = await Promise.all(
 <section class="card bg-base-200 shadow-xl" aria-labelledby="contact-social-title">
   <div class="card-body flex flex-col gap-2">
     <h2 id="contact-social-title" class="mb-4 card-title text-2xl">
-      <Share2 />
+      <Icon name="solar:share-bold" class="size-6" aria-hidden="true" />
       Via les réseaux
     </h2>
     {linksWithIcons.map((link) => (

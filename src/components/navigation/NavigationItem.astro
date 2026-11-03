@@ -1,13 +1,15 @@
 ---
+import { Icon } from "astro-icon/components";
+
 import type { NavigationLink } from "@/types/navigation";
 
 type Props = { link: NavigationLink; hideLabel?: boolean };
 
 const { link, hideLabel } = Astro.props;
-const Icon = link.icon;
 
 const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
 const isActive = normalizePath(Astro.url.pathname) === normalizePath(link.to);
+const icon = `solar:${link.icon}-${isActive ? "bold" : "outline"}`;
 ---
 
 <li>
@@ -17,7 +19,7 @@ const isActive = normalizePath(Astro.url.pathname) === normalizePath(link.to);
     aria-label={link.label}
     aria-current={isActive ? "page" : undefined}
   >
-    <Icon />
+    <Icon name={icon} class="size-6" aria-hidden="true" />
     <span class:list={["hidden md:inline", { "sr-only": hideLabel }]}>{link.label}</span>
   </a>
 </li>

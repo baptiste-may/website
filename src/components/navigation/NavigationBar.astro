@@ -1,5 +1,5 @@
 ---
-import { Menu } from "@lucide/astro";
+import { Icon } from "astro-icon/components";
 
 import NavigationDrawerOpenButton from "@/components/navigation/drawer/NavigationDrawerOpenButton.astro";
 import NavigationItem from "@/components/navigation/NavigationItem.astro";
@@ -37,7 +37,7 @@ const { class: className } = Astro.props;
     </ul>
     <ul class="navbar-end flex gap-1 sm:hidden">
       <NavigationDrawerOpenButton class="btn">
-        <Menu />
+        <Icon name="solar:hamburger-menu-outline" class="size-6" aria-hidden="true" />
       </NavigationDrawerOpenButton>
     </ul>
   </nav>

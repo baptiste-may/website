@@ -1,5 +1,5 @@
 ---
-import { Mail, Send } from "@lucide/astro";
+import { Icon } from "astro-icon/components";
 ---
 
 <form
@@ -11,7 +11,7 @@ import { Mail, Send } from "@lucide/astro";
 >
   <div class="card-body">
     <h2 id="contact-mail-title" class="mb-4 card-title text-2xl">
-      <Mail aria-hidden="true" />
+      <Icon name="solar:letter-bold" class="size-6" aria-hidden="true" />
       Par mail
     </h2>
     <p class="mb-2">Tous les champs sont obligatoires.</p>
@@ -114,7 +114,7 @@ import { Mail, Send } from "@lucide/astro";
     </div>
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <button type="submit" class="btn btn-primary">
-        <Send aria-hidden="true" />
+        <Icon name="solar:plain-2-bold" class="size-6" aria-hidden="true" />
         Envoyer
       </button>
       <p class="max-w-sm text-sm">

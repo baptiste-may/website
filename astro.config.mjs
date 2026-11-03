@@ -7,6 +7,7 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import sanity from "@sanity/astro";
 import tailwindcss from "@tailwindcss/vite";
+import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 import { loadEnv, transformWithOxc } from "vite";
 
@@ -95,6 +96,30 @@ export default defineConfig({
       studioRouterHistory: "hash",
     }),
     react(),
+    icon({
+      include: {
+        solar: [
+          "home-outline",
+          "case-minimalistic-outline",
+          "telescope-outline",
+          "pen-outline",
+          "info-circle-outline",
+          "hamburger-menu-outline",
+          "home-bold",
+          "case-minimalistic-bold",
+          "telescope-bold",
+          "pen-bold",
+          "info-circle-bold",
+          "letter-bold",
+          "plain-2-bold",
+          "share-bold",
+          "magnifier-bold",
+          "close-circle-bold",
+          "check-circle-bold",
+          "danger-circle-bold",
+        ],
+      },
+    }),
     sitemap({
       filter: (page) =>
         !page.includes("/studio") &&

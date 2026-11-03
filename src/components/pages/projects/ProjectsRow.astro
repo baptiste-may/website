@@ -1,5 +1,5 @@
 ---
-import { Search } from "@lucide/astro";
+import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 
 import type { PROJECTS_QUERY_RESULT } from "@/types/sanity-typegen";
@@ -45,7 +45,7 @@ const imageWidth =
     <div class="card-actions flex-wrap">
       {project.link && (
         <a href={project.link} class="btn btn-secondary">
-          <Search />
+          <Icon name="solar:magnifier-bold" class="size-6" aria-hidden="true" />
           Voir le projet
         </a>
       )}

@@ -6,25 +6,25 @@ Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'é
 
 <InfoSection id="legal-publisher-title" title="Éditeur du site">
 
-<dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-  <dt class="font-semibold">Nom</dt>
-  <dd class="min-w-0 wrap-break-word">{legal.publisher.fullName}</dd>
+<dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+  <dt className="font-semibold">Nom</dt>
+  <dd className="min-w-0 wrap-break-word">{legal.publisher.fullName}</dd>
 
-<dt class="font-semibold">Statut</dt>
-<dd class="min-w-0 wrap-break-word">{legal.publisher.status}</dd>
+<dt className="font-semibold">Statut</dt>
+<dd className="min-w-0 wrap-break-word">{legal.publisher.status}</dd>
 
-<dt class="font-semibold">Téléphone</dt>
-<dd class="min-w-0 wrap-break-word">
+<dt className="font-semibold">Téléphone</dt>
+<dd className="min-w-0 wrap-break-word">
   <InfoLink href={`tel:${legal.publisher.phoneHref}`}>{legal.publisher.phoneDisplay}</InfoLink>
 </dd>
 
-<dt class="font-semibold">E-mail</dt>
-<dd class="min-w-0 wrap-break-word">
+<dt className="font-semibold">E-mail</dt>
+<dd className="min-w-0 wrap-break-word">
   <InfoLink href={`mailto:${legal.publisher.email}`}>{legal.publisher.email}</InfoLink>
 </dd>
 
-  <dt class="font-semibold">Adresse postale</dt>
-  <dd class="min-w-0 wrap-break-word">Non publiée. Conformément à l'article 1-1, II de la LCEN (anciennement article 6, III, 2), l'éditeur, personne physique agissant à titre non professionnel, ne publie pas son adresse postale et a communiqué son identité complète à l'hébergeur.</dd>
+  <dt className="font-semibold">Adresse postale</dt>
+  <dd className="min-w-0 wrap-break-word">Non publiée. Conformément à l'article 1-1, II de la LCEN (anciennement article 6, III, 2), l'éditeur, personne physique agissant à titre non professionnel, ne publie pas son adresse postale et a communiqué son identité complète à l'hébergeur.</dd>
 </dl>
 
 Le site est publié sous le nom « May Baptiste ». L'éditeur agit en qualité de particulier. Aucun numéro SIRET, RCS ou TVA intracommunautaire n'est applicable.
@@ -39,25 +39,25 @@ Le directeur de la publication est {legal.publicationDirector}, en sa qualité d
 
 <InfoSection id="legal-host-title" title="Hébergeur">
 
-<dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-  <dt class="font-semibold">Dénomination</dt>
-  <dd class="min-w-0 wrap-break-word">{legal.host.name}</dd>
+<dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+  <dt className="font-semibold">Dénomination</dt>
+  <dd className="min-w-0 wrap-break-word">{legal.host.name}</dd>
 
-<dt class="font-semibold">Adresse</dt>
-<dd class="min-w-0 wrap-break-word">{legal.host.address}</dd>
+<dt className="font-semibold">Adresse</dt>
+<dd className="min-w-0 wrap-break-word">{legal.host.address}</dd>
 
-<dt class="font-semibold">Téléphone</dt>
-<dd class="min-w-0 wrap-break-word">
+<dt className="font-semibold">Téléphone</dt>
+<dd className="min-w-0 wrap-break-word">
   <InfoLink href={`tel:${legal.host.phoneHref}`}>{legal.host.phoneDisplay}</InfoLink>
 </dd>
 
-<dt class="font-semibold">Site web</dt>
-<dd class="min-w-0 wrap-break-word">
+<dt className="font-semibold">Site web</dt>
+<dd className="min-w-0 wrap-break-word">
   <InfoLink href={legal.host.website}>{legal.host.websiteLabel}</InfoLink>
 </dd>
 
-  <dt class="font-semibold">Établissement en France</dt>
-  <dd class="min-w-0 wrap-break-word">{legal.host.euEntity}</dd>
+  <dt className="font-semibold">Établissement en France</dt>
+  <dd className="min-w-0 wrap-break-word">{legal.host.euEntity}</dd>
 </dl>
 
 </InfoSection>
@@ -68,7 +68,7 @@ L'ensemble des contenus présents sur ce site (textes, images, photographies, il
 
 Toute reproduction, représentation, adaptation ou exploitation, totale ou partielle, sans autorisation écrite préalable est interdite, sous réserve des exceptions prévues par la loi, notamment la courte citation, la revue de presse et la parodie.
 
-Les marques, logos et signes distinctifs de tiers cités ou affichés appartiennent à leurs propriétaires respectifs. Les icônes Lucide sont distribuées sous licence ISC.
+Les marques, logos et signes distinctifs de tiers cités ou affichés appartiennent à leurs propriétaires respectifs. Les icônes [Solar Icons](https://solar-icons.dev), par 480 Design, sont distribuées sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Si vous estimez qu'un contenu vous appartient et qu'il est utilisé sans autorisation, contactez l'éditeur à l'adresse <InfoLink href={`mailto:${legal.publisher.email}`}>{legal.publisher.email}</InfoLink> afin qu'une solution puisse être trouvée.
 
