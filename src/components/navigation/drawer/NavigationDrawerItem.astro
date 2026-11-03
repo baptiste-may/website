@@ -1,0 +1,28 @@
+---
+import { Icon } from "astro-icon/components";
+
+import type { NavigationLink } from "@/types/navigation";
+
+type Props = { link: NavigationLink };
+
+const { link } = Astro.props;
+
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const isActive = normalizePath(Astro.url.pathname) === normalizePath(link.to);
+const icon = `solar:${link.icon}-${isActive ? "bold" : "outline"}`;
+---
+
+<li>
+  <a
+    href={link.to}
+    class:list={[
+      "btn w-full justify-start rounded-full whitespace-nowrap",
+      isActive ? "btn-primary" : "",
+    ]}
+    aria-label={link.label}
+    aria-current={isActive ? "page" : undefined}
+  >
+    <Icon name={icon} class="size-6" aria-hidden="true" />
+    <span>{link.label}</span>
+  </a>
+</li>

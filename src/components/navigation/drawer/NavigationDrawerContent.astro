@@ -1,4 +1,18 @@
 ---
+import { Image } from "astro:assets";
+
+import avatar from "@/assets/avatar.jpg";
+import NavigationDrawerItem from "@/components/navigation/drawer/NavigationDrawerItem.astro";
+import { navigationLinks } from "@/types/navigation.ts";
 ---
 
-<p>WIP</p>
+<ul class="flex h-full flex-col gap-4 bg-base-200 p-8">
+  <li class="avatar mb-4">
+    <div class="w-24 rounded-full">
+      <Image src={avatar} alt="" width={96} height={96} densities={[1, 2]} loading="eager" />
+    </div>
+  </li>
+  {navigationLinks.map((link) => (
+    <NavigationDrawerItem link={link} />
+  ))}
+</ul>
