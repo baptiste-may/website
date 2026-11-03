@@ -3,11 +3,15 @@
 }
 
 @utility input {
-  @apply rounded-full;
+  @apply rounded-box;
+}
+
+@utility validator-hint {
+  @apply mt-0;
 }
 
 @utility select {
-  @apply rounded-full;
+  @apply rounded-box;
 }
 
 @utility textarea {

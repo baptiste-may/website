@@ -14,7 +14,6 @@ import { Icon } from "astro-icon/components";
       <Icon name="solar:letter-bold" class="size-6" aria-hidden="true" />
       Par mail
     </h2>
-    <p class="mb-2">Tous les champs sont obligatoires.</p>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="fieldset">
         <label class="label" for="mail-last-name">
@@ -112,18 +111,16 @@ import { Icon } from "astro-icon/components";
       <label for="mail-website">Site web</label>
       <input id="mail-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <button type="submit" class="btn btn-primary">
-        <Icon name="solar:plain-2-bold" class="size-6" aria-hidden="true" />
-        Envoyer
-      </button>
-      <p class="max-w-sm text-sm">
-        Vos données servent uniquement à répondre à votre message.{" "}
-        <a class="link" href="/info#privacy">
-          Politique de confidentialité
-        </a>
-        .
-      </p>
-    </div>
+    <button type="submit" class="btn btn-primary">
+      <Icon name="solar:plain-2-bold" class="size-6" aria-hidden="true" />
+      Envoyer
+    </button>
+    <p class="text-sm text-base-content/75">
+      Vos données servent uniquement à répondre à votre message.{" "}
+      <a class="link" href="/info#privacy">
+        Voir la politique de confidentialité
+      </a>
+      .
+    </p>
   </div>
 </form>
