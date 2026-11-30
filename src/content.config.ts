@@ -1,6 +1,12 @@
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
 
+const home = defineCollection({
+  loader: glob({ base: "./src/content/home", pattern: "**/*.md" }),
+  // daisyUI's text-rotate supports at most 6 items.
+  schema: z.object({ roles: z.array(z.string()).min(1).max(6) }),
+});
+
 const jobs = defineCollection({
   loader: glob({ base: "./src/content/jobs", pattern: "**/*.md" }),
   schema: z.object({
@@ -59,4 +65,4 @@ const contactLinks = defineCollection({
   }),
 });
 
-export const collections = { jobs, projects, legal, contactLinks };
+export const collections = { home, jobs, projects, legal, contactLinks };

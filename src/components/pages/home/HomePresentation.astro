@@ -2,6 +2,7 @@
 import FadeInText from "@astroanimate/core/FadeInText";
 import HighlightText from "@astroanimate/core/HighlightText";
 import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
 
 import avatar from "@/assets/avatar_without_bg.webp";
 import kiki from "@/assets/kiki.webp";
@@ -10,7 +11,6 @@ import Card from "@/components/ui/card/Card.astro";
 import CardBody from "@/components/ui/card/CardBody.astro";
 import Icon from "@/components/ui/Icon.astro";
 import Link from "@/components/ui/Link.astro";
-import presentation from "@/content/home/presentation.md?raw";
 
 const hour = Number(
   new Intl.DateTimeFormat("en-GB", {
@@ -22,14 +22,14 @@ const hour = Number(
 
 const greeting = hour >= 17 ? "Bonsoir" : "Bonjour";
 
-const jobs = [
-  "Étudiant en master",
-  "Alternant en informatique",
-  "Technicien lumière",
-  "Coaster fan",
-  "Violoniste",
-  "Amateur de bières",
-];
+const presentation = await getEntry("home", "presentation");
+
+if (!presentation) {
+  throw new Error("Missing content entry: home/presentation");
+}
+
+const { Content } = await render(presentation);
+const roles = presentation.data.roles;
 ---
 
 <Card class="grid card-side min-h-[75vh] grid-cols-1 card-xl md:grid-cols-[3fr_2fr]">
@@ -52,16 +52,18 @@ const jobs = [
     </h1>
     <h2
       class="mb-8 text-rotate text-2xl font-bold whitespace-nowrap text-accent"
-      style={`--tw-duration: ${jobs.length * 7}s;`}
+      style={`--tw-duration: ${roles.length * 7}s;`}
     >
       <span>
-        {jobs.map((job) => (
-          <span>{job}</span>
+        {roles.map((role) => (
+          <span>{role}</span>
         ))}
       </span>
     </h2>
     <FadeInText delay={1} class="w-full">
-      <p class="text-lg">{presentation}</p>
+      <div class="text-lg">
+        <Content />
+      </div>
       <Button variant="primary" class="mt-8 min-w-full md:min-w-sm" scrollTo="#latest-projects">
         <Icon name="solar:compass-bold" />
         Je découvre les projets

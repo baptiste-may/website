@@ -89,6 +89,7 @@ so there is no separate typegen step.
 
 | Collection     | Source                        | Used by     |
 | -------------- | ----------------------------- | ----------- |
+| `home`         | `src/content/home/*.md`       | `/`         |
 | `jobs`         | `src/content/jobs/*.md`       | `/jobs`     |
 | `projects`     | `src/content/projects/*.md`   | `/projects` |
 | `legal`        | `src/content/legal/*.mdx`     | `/info`     |
