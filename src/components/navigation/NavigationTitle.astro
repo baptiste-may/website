@@ -1,16 +1,17 @@
 ---
 import { Image } from "astro:assets";
 
-import avatar from "@/assets/avatar.jpg";
+import avatar from "@/assets/avatar.webp";
+import Button from "@/components/ui/Button.astro";
 ---
 
 <li>
-  <a href="/" class="btn">
+  <Button to="/">
     <div class="avatar">
       <div class="w-9 rounded-full">
         <Image src={avatar} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
       </div>
     </div>
     <span class="font-semibold">May Baptiste</span>
-  </a>
+  </Button>
 </li>

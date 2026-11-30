@@ -1,0 +1,20 @@
+---
+import { Icon as AstroIcon } from "astro-icon/components";
+import type { ComponentProps } from "astro/types";
+
+type IconSize = "xs" | "sm" | "md" | "lg" | "xl";
+
+const iconSizes: Record<IconSize, string> = {
+  xs: "size-3.5",
+  sm: "size-4",
+  md: "size-6",
+  lg: "size-8",
+  xl: "size-9",
+};
+
+type Props = Omit<ComponentProps<typeof AstroIcon>, "size"> & { size?: IconSize };
+
+const { size = "md", class: className, "class:list": classList, ...props } = Astro.props;
+---
+
+<AstroIcon aria-hidden="true" {...props} class:list={[className, iconSizes[size], classList]} />

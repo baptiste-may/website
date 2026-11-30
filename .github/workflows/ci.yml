@@ -16,9 +16,6 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      SANITY_DATASET: dev
-      SANITY_STUDIO_DATASET: dev
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -32,9 +29,6 @@ jobs:
             ${{ runner.os }}-bun-
       - run: bun install --frozen-lockfile
       - run: bun run format:check
-      - run: bun run typegen
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run build
-      - name: Verify embedded Sanity Studio
-        run: test -f dist/client/studio/index.html

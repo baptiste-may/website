@@ -1,0 +1,25 @@
+---
+import Button from "@/components/ui/Button.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
+
+import HomeToolsItem from "./tools/HomeToolsItem.astro";
+---
+
+<div class="flex min-h-screen flex-col gap-4 py-32">
+  <CardTitle as="h3" class="mb-8 ml-4 justify-center text-2xl font-bold">
+    <Icon name="solar:sledgehammer-bold" size="lg" />
+    Mes outils utilisés
+  </CardTitle>
+  <div class="grid flex-1 grid-cols-4 gap-8">
+    {Array(12)
+      .fill(null)
+      .map((_, index) => (
+        <HomeToolsItem index={index} />
+      ))}
+  </div>
+  <Button to="/jobs" variant="primary" class="mx-auto mt-4 w-min min-w-sm">
+    <Icon name="solar:case-minimalistic-bold" />
+    Voir tous mes expériences
+  </Button>
+</div>

@@ -1,9 +1,8 @@
 ---
-import { Icon } from "astro-icon/components";
-
 import NavigationDrawerOpenButton from "@/components/navigation/drawer/NavigationDrawerOpenButton.astro";
 import NavigationItem from "@/components/navigation/NavigationItem.astro";
 import NavigationTitle from "@/components/navigation/NavigationTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { navigationLinks } from "@/types/navigation";
 
 import NavigationDrawer from "./drawer/NavigationDrawer.astro";
@@ -16,7 +15,7 @@ const { class: className } = Astro.props;
 <NavigationDrawer>
   <nav
     aria-label="Navigation principale"
-    class:list={["navbar rounded-box bg-base-200 p-2 shadow-xl", className]}
+    class:list={["navbar rounded-2xl bg-base-200 p-2 shadow-xl", className]}
   >
     <ul class="navbar-start">
       <NavigationTitle />
@@ -37,7 +36,7 @@ const { class: className } = Astro.props;
     </ul>
     <ul class="navbar-end flex gap-1 sm:hidden">
       <NavigationDrawerOpenButton class="btn">
-        <Icon name="solar:hamburger-menu-outline" class="size-6" aria-hidden="true" />
+        <Icon name="solar:hamburger-menu-outline" />
       </NavigationDrawerOpenButton>
     </ul>
   </nav>

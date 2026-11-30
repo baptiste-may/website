@@ -1,61 +1,45 @@
 ---
-import { Icon } from "astro-icon/components";
-import { sanityClient } from "sanity:client";
+import { getCollection } from "astro:content";
 
-import { CONTACT_LINKS_QUERY } from "@/queries/contact";
-import type { CONTACT_LINKS_QUERY_RESULT } from "@/types/sanity-typegen";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
 
 import { linkStyle, maskStyle } from "./utils";
 
-type ContactLink = CONTACT_LINKS_QUERY_RESULT[number];
-type ContactLinkWithMask = ContactLink & { maskImage?: string };
+const icons = import.meta.glob<string>("../../../icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
-const links = await sanityClient.fetch<CONTACT_LINKS_QUERY_RESULT>(CONTACT_LINKS_QUERY);
+const links = (await getCollection("contactLinks")).sort((a, b) => a.data.order - b.data.order);
 
-const linksWithIcons: ContactLinkWithMask[] = await Promise.all(
-  links.map(async (link) => {
-    if (!link.iconUrl) {
-      return link;
-    }
+const linksWithIcons = links.map((link) => {
+  const svg = icons[`../../../icons/${link.data.icon}.svg`];
 
-    try {
-      const response = await fetch(link.iconUrl);
+  if (!svg) {
+    throw new Error(`Missing SVG icon "${link.data.icon}" for contact link "${link.data.label}"`);
+  }
 
-      if (!response.ok) {
-        throw new Error(response.statusText);
-      }
-
-      const svg = await response.text();
-
-      return { ...link, maskImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
-    } catch (error) {
-      console.warn(`Unable to inline Sanity SVG ${link.iconUrl}`, error);
-      return { ...link, maskImage: `url("${link.iconUrl}")` };
-    }
-  }),
-);
+  return { ...link.data, maskImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
+});
 ---
 
-<section class="card bg-base-200 shadow-xl" aria-labelledby="contact-social-title">
-  <div class="card-body flex flex-col gap-2">
-    <h2 id="contact-social-title" class="mb-4 card-title text-2xl">
-      <Icon name="solar:share-bold" class="size-6" aria-hidden="true" />
+<Card as="section" aria-labelledby="contact-social-title">
+  <CardBody class="flex flex-col gap-2">
+    <CardTitle as="h2" id="contact-social-title" class="mb-4 text-2xl">
+      <Icon name="solar:share-bold" />
       Via les réseaux
-    </h2>
+    </CardTitle>
     {linksWithIcons.map((link) => (
-      <a
-        class="btn border"
-        href={link.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={linkStyle(link)}
-      >
-        {link.maskImage && (
-          <span aria-hidden="true" class="size-4 shrink-0" style={maskStyle(link.maskImage)}></span>
-        )}
+      <Button to={link.url} target="_blank" class="border" style={linkStyle(link)}>
+        <span aria-hidden="true" class="size-4 shrink-0" style={maskStyle(link.maskImage)}></span>
         {link.label}
         <span class="sr-only"> (ouvre un nouvel onglet)</span>
-      </a>
+      </Button>
     ))}
-  </div>
-</section>
+  </CardBody>
+</Card>

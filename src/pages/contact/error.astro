@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
-
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
 import Layout from "@/layouts/default.astro";
 ---
 
@@ -12,16 +12,16 @@ import Layout from "@/layouts/default.astro";
   <div class="hero rounded-box bg-base-200">
     <div class="hero-content w-full max-w-md flex-col items-center gap-0 p-8 sm:p-16 lg:p-24">
       <h2 class="mb-4 flex flex-wrap items-center justify-center gap-2 text-4xl">
-        <Icon name="solar:danger-circle-bold" aria-hidden="true" size={36} />
+        <Icon name="solar:danger-circle-bold" size="xl" />
         L'envoi a échoué
       </h2>
       <p class="text-center text-lg">
         Votre message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez depuis le
         formulaire.
       </p>
-      <a href="/contact" class="btn mt-8 btn-primary">
+      <Button to="/contact" variant="primary" class="mt-8">
         Revenir au formulaire
-      </a>
+      </Button>
     </div>
   </div>
 </Layout>

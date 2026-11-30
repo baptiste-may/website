@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
-
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
 import Layout from "@/layouts/default.astro";
 ---
 
@@ -8,19 +8,19 @@ import Layout from "@/layouts/default.astro";
   <div class="hero rounded-box bg-base-200">
     <div class="hero-content w-full max-w-md flex-col items-center gap-0 p-8 sm:p-16 lg:p-24">
       <h2 class="mb-4 flex flex-wrap items-center justify-center gap-2 text-center text-4xl">
-        <Icon name="solar:check-circle-bold" aria-hidden="true" size={36} />
+        <Icon name="solar:check-circle-bold" size="xl" />
         Message envoyé
       </h2>
       <p class="text-center text-lg">
         Merci ! Votre message a bien été envoyé. Je vous répondrai à l'adresse indiquée.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-2">
-        <a href="/contact" class="btn btn-primary">
+        <Button to="/contact" variant="primary">
           Revenir au contact
-        </a>
-        <a href="/" class="btn btn-ghost">
+        </Button>
+        <Button to="/" variant="ghost">
           Retour à l'accueil
-        </a>
+        </Button>
       </div>
     </div>
   </div>

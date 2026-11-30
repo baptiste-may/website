@@ -1,16 +1,16 @@
 ---
-import { sanityClient } from "sanity:client";
+import { getCollection } from "astro:content";
 
 import JobsItem from "@/components/pages/jobs/JobsItem.astro";
 import Layout from "@/layouts/default.astro";
-import { JOBS_QUERY } from "@/queries/jobs";
-import type { JOBS_QUERY_RESULT } from "@/types/sanity-typegen";
 
-const jobs = await sanityClient.fetch<JOBS_QUERY_RESULT>(JOBS_QUERY);
+const jobs = (await getCollection("jobs"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((job) => job.data);
 ---
 
 <Layout title="Expériences" description="Parcours professionnel et expériences de May Baptiste.">
-  <div class="flex h-full flex-col">
+  <div class="flex min-h-0 flex-1 flex-col">
     <ul class="timeline timeline-vertical min-h-0 flex-1">
       {jobs.map((job, index) => (
         <JobsItem job={job} index={index} />
@@ -24,11 +24,44 @@ const jobs = await sanityClient.fetch<JOBS_QUERY_RESULT>(JOBS_QUERY);
 
 <style>
   .timeline-filler {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex-grow: 1;
-    flex-shrink: 1;
+    flex: 1 1 auto;
     min-height: 0;
+  }
+
+  /*
+   * `height: 100%` (daisyUI) ne se résout pas dans un flex item dimensionné par
+   * `flex-grow` : on étire la ligne via flexbox.
+   */
+  .timeline-filler > hr {
+    height: auto;
+    flex: 1 1 auto;
+  }
+
+  @media (min-width: 50rem) {
+    /* Rejoint le footer en absorbant le padding bas du conteneur de page. */
+    .timeline-filler > hr {
+      margin-bottom: -1rem;
+    }
+  }
+
+  @media (max-width: 49.999rem) {
+    .timeline-filler > hr {
+      display: none;
+    }
+
+    /* Sous ce breakpoint, la timeline utilise un rail à gauche : on le prolonge. */
+    .timeline-filler::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: 0.875rem;
+      width: 2px;
+      background-color: var(--color-base-300);
+      transform: translateX(-50%);
+    }
   }
 </style>

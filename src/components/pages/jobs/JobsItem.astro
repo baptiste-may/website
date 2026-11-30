@@ -1,11 +1,11 @@
 ---
-import { Icon } from "astro-icon/components";
+import type { CollectionEntry } from "astro:content";
 
 import JobsItemLeft from "@/components/pages/jobs/JobsItemLeft.astro";
 import JobsItemRight from "@/components/pages/jobs/JobsItemRight.astro";
-import type { JOBS_QUERY_RESULT } from "@/types/sanity-typegen";
+import Icon from "@/components/ui/Icon.astro";
 
-type Props = { job: JOBS_QUERY_RESULT[number]; index: number };
+type Props = { job: CollectionEntry<"jobs">["data"]; index: number };
 
 const { job, index } = Astro.props;
 ---
@@ -17,7 +17,7 @@ const { job, index } = Astro.props;
   </div>
   <div class="timeline-middle">
     <div class="grid size-7 place-items-center rounded-full border-2 border-base-300 bg-base-100">
-      <Icon name="solar:case-minimalistic-bold" class="size-3.5" aria-hidden="true" />
+      <Icon name="solar:case-minimalistic-bold" size="xs" />
     </div>
   </div>
   <div
@@ -40,10 +40,6 @@ const { job, index } = Astro.props;
   }
 
   @media (max-width: 49.999rem) {
-    .timeline-filler {
-      display: none;
-    }
-
     .timeline-item {
       position: relative;
       grid-template-columns: 1.75rem minmax(0, 1fr);

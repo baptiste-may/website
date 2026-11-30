@@ -1,0 +1,109 @@
+---
+import FadeInText from "@astroanimate/core/FadeInText";
+import HighlightText from "@astroanimate/core/HighlightText";
+import { Image } from "astro:assets";
+
+import avatar from "@/assets/avatar_without_bg.webp";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Link from "@/components/ui/Link.astro";
+
+const hour = Number(
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Paris",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).format(new Date()),
+);
+
+const greeting = hour >= 17 ? "Bonsoir" : "Bonjour";
+
+const jobs = [
+  "Étudiant en master",
+  "Alternant en informatique",
+  "Technicien lumière",
+  "Coaster fan",
+  "Violoniste",
+  "Amateur de bières",
+];
+---
+
+<Card class="grid card-side min-h-[75vh] grid-cols-1 card-xl md:grid-cols-[3fr_2fr]">
+  <CardBody class="mr-0 items-center justify-center md:items-start lg:ml-12">
+    <h1 class="flex flex-col text-xl font-bold">
+      <span class="inline-flex items-center gap-1">
+        <Icon name="solar:hand-shake-bold" class="hi" />
+        {greeting}, je suis
+      </span>
+      <br />
+      <span class="my-8 text-6xl">
+        <HighlightText
+          trigger="load"
+          color="var(--color-secondary)"
+          className="text-secondary-content"
+        >
+          Baptiste
+        </HighlightText>
+      </span>
+    </h1>
+    <h2
+      class="mb-8 text-rotate text-2xl font-bold whitespace-nowrap text-accent"
+      style={`--tw-duration: ${jobs.length * 7}s;`}
+    >
+      <span>
+        {jobs.map((job) => (
+          <span>{job}</span>
+        ))}
+      </span>
+    </h2>
+    <FadeInText delay={1} class="w-full">
+      <p class="text-lg">
+        Plongé dans l'informatique depuis tout petit, je suis un étudiant en Master Informatique à
+        l'Université d'Artois de Lens. J'ai dernièrement pu intégrer, lors d’un stage, une équipe de
+        développement chez norsys afin de travailler pour la région Haut-de-France. Je suis désormé
+        sur ce projet en alternance.
+      </p>
+      <Button variant="primary" class="mt-8 min-w-full md:min-w-sm" scrollTo="#latest-projects">
+        <Icon name="solar:compass-bold" />
+        Je découvre les projets
+      </Button>
+    </FadeInText>
+  </CardBody>
+  <figure class="relative hidden md:flex">
+    <Image
+      src={avatar}
+      alt="Portrait de Baptiste May"
+      width={1440}
+      height={1440}
+      densities={[1, 2]}
+      loading="eager"
+    />
+    <figcaption class="absolute right-8 bottom-4 h-min w-min whitespace-nowrap text-base-100">
+      Photographie par{" "}
+      <Link to="https://www.instagram.com/kikiphoto__" target="_blank" class="text-secondary">
+        Kikiphoto
+      </Link>
+    </figcaption>
+  </figure>
+</Card>
+
+<style scoped>
+  .hi {
+    animation: wave 2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes wave {
+    0% {
+      transform: rotate(-11deg);
+    }
+    50% {
+      transform: rotate(11deg);
+    }
+    100% {
+      transform: rotate(-11deg);
+    }
+  }
+</style>

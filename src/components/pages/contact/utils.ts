@@ -1,10 +1,7 @@
+import type { CollectionEntry } from "astro:content";
 import { parseToRgba, readableColor } from "color2k";
 
-import type { CONTACT_LINKS_QUERY_RESULT } from "@/types/sanity-typegen";
-
-type ContactLink = CONTACT_LINKS_QUERY_RESULT[number];
-
-const colorHex = (color: ContactLink["border"], fallback: string) => color?.hex ?? fallback;
+type ContactLink = CollectionEntry<"contactLinks">["data"];
 
 const isColor = (value: string) => {
   try {
@@ -15,11 +12,8 @@ const isColor = (value: string) => {
   }
 };
 
-const textColor = (link: ContactLink) => {
-  const background = colorHex(link.background, "var(--color-base-100)");
-
-  return isColor(background) ? readableColor(background) : "var(--color-base-content)";
-};
+const textColor = (link: ContactLink) =>
+  isColor(link.background) ? readableColor(link.background) : "var(--color-base-content)";
 
 export const maskStyle = (maskImage: string) =>
   [
@@ -36,7 +30,7 @@ export const maskStyle = (maskImage: string) =>
 
 export const linkStyle = (link: ContactLink) =>
   [
-    `border-color: ${colorHex(link.border, "var(--color-base-300)")}`,
-    `background-color: ${colorHex(link.background, "var(--color-base-100)")}`,
+    `border-color: ${link.border}`,
+    `background-color: ${link.background}`,
     `color: ${textColor(link)}`,
   ].join("; ");

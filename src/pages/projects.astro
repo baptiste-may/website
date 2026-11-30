@@ -1,12 +1,12 @@
 ---
-import { sanityClient } from "sanity:client";
+import { getCollection } from "astro:content";
 
 import ProjectsRow from "@/components/pages/projects/ProjectsRow.astro";
 import Layout from "@/layouts/default.astro";
-import { PROJECTS_QUERY } from "@/queries/projects";
-import type { PROJECTS_QUERY_RESULT } from "@/types/sanity-typegen";
 
-const projects = await sanityClient.fetch<PROJECTS_QUERY_RESULT>(PROJECTS_QUERY);
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((project) => project.data);
 ---
 
 <Layout title="Projets" description="Projets et réalisations de May Baptiste.">

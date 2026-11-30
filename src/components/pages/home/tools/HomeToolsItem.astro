@@ -1,0 +1,15 @@
+---
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+
+type Props = { index: number };
+
+const { index } = Astro.props;
+---
+
+<Card hover3d>
+  <CardBody>
+    <CardTitle>{index + 1}</CardTitle>
+  </CardBody>
+</Card>

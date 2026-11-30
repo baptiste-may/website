@@ -1,0 +1,22 @@
+---
+import type { LinkVariant } from "@/components/ui/variants";
+
+type Props = Omit<astroHTML.JSX.AnchorHTMLAttributes, "href"> & {
+  to: string;
+  variant?: LinkVariant;
+};
+
+const { class: className, "class:list": classList, to, variant, rel, ...props } = Astro.props;
+
+const linkVariant = variant ?? "link";
+const isExternal = /^https?:\/\//.test(to);
+---
+
+<a
+  {...props}
+  href={to}
+  rel={rel ?? (isExternal ? "noopener noreferrer" : undefined)}
+  class:list={[linkVariant === "link" && "link", className, classList]}
+>
+  <slot />
+</a>

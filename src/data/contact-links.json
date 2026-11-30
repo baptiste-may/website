@@ -1,0 +1,47 @@
+[
+  {
+    "id": "linkedin",
+    "label": "Discutons sur Linkedin",
+    "url": "https://www.linkedin.com/in/baptiste-may-8706602a3",
+    "icon": "linkedin",
+    "border": "#004182",
+    "background": "#0a66c2",
+    "order": 1
+  },
+  {
+    "id": "discord",
+    "label": "Discutons sur Discord",
+    "url": "https://google.fr",
+    "icon": "discord",
+    "border": "#4752c4",
+    "background": "#5865f2",
+    "order": 2
+  },
+  {
+    "id": "instagram",
+    "label": "Discutons sur Instagram",
+    "url": "https://google.fr",
+    "icon": "instagram",
+    "border": "#8134af",
+    "background": "#dd2a7b",
+    "order": 3
+  },
+  {
+    "id": "bluesky",
+    "label": "Discutons sur Bluesky",
+    "url": "https://google.fr",
+    "icon": "bluesky",
+    "border": "#0066cc",
+    "background": "#0085ff",
+    "order": 4
+  },
+  {
+    "id": "github",
+    "label": "Plus d'informations sur GitHub",
+    "url": "https://github.com",
+    "icon": "github",
+    "border": "#000000",
+    "background": "#181717",
+    "order": 5
+  }
+]

@@ -1,0 +1,16 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Tag extends HTMLTag = "div"> = Polymorphic<{ as: Tag }>;
+
+const {
+  class: className,
+  "class:list": classList,
+  as: Tag = "div",
+  ...props
+} = Astro.props as Props<HTMLTag>;
+---
+
+<Tag {...props} class:list={["card-actions", className, classList]}>
+  <slot />
+</Tag>

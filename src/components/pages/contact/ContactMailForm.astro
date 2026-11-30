@@ -1,19 +1,24 @@
 ---
-import { Icon } from "astro-icon/components";
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Link from "@/components/ui/Link.astro";
 ---
 
-<form
-  class="card bg-base-200 shadow-xl"
+<Card
+  as="form"
   method="post"
   action="/api/contact"
   accept-charset="UTF-8"
   aria-labelledby="contact-mail-title"
 >
-  <div class="card-body">
-    <h2 id="contact-mail-title" class="mb-4 card-title text-2xl">
-      <Icon name="solar:letter-bold" class="size-6" aria-hidden="true" />
+  <CardBody>
+    <CardTitle as="h2" id="contact-mail-title" class="mb-4 text-2xl">
+      <Icon name="solar:letter-bold" />
       Par mail
-    </h2>
+    </CardTitle>
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="fieldset">
         <label class="label" for="mail-last-name">
@@ -111,16 +116,13 @@ import { Icon } from "astro-icon/components";
       <label for="mail-website">Site web</label>
       <input id="mail-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    <button type="submit" class="btn btn-primary">
-      <Icon name="solar:plain-2-bold" class="size-6" aria-hidden="true" />
+    <Button type="submit" variant="primary">
+      <Icon name="solar:plain-2-bold" />
       Envoyer
-    </button>
+    </Button>
     <p class="text-sm text-base-content/75">
       Vos données servent uniquement à répondre à votre message.{" "}
-      <a class="link" href="/info#privacy">
-        Voir la politique de confidentialité
-      </a>
-      .
+      <Link to="/info#privacy">Voir la politique de confidentialité</Link>.
     </p>
-  </div>
-</form>
+  </CardBody>
+</Card>

@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
-
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
 import type { NavigationLink } from "@/types/navigation";
 
 type Props = { link: NavigationLink };
@@ -13,16 +13,14 @@ const icon = `solar:${link.icon}-${isActive ? "bold" : "outline"}`;
 ---
 
 <li>
-  <a
-    href={link.to}
-    class:list={[
-      "btn w-full justify-start rounded-full whitespace-nowrap",
-      isActive ? "btn-primary" : "",
-    ]}
+  <Button
+    to={link.to}
+    variant={isActive ? "primary" : undefined}
+    class="w-full justify-start rounded-full whitespace-nowrap"
     aria-label={link.label}
     aria-current={isActive ? "page" : undefined}
   >
-    <Icon name={icon} class="size-6" aria-hidden="true" />
+    <Icon name={icon} />
     <span>{link.label}</span>
-  </a>
+  </Button>
 </li>

@@ -13,7 +13,7 @@ const typedAstroRules = tseslint.configs.recommendedTypeChecked.reduce(
 );
 
 export default defineConfig([
-  { ignores: ["dist/**", ".astro/**", ".sanity/**", "src/types/sanity-typegen.d.ts"] },
+  { ignores: ["dist/**", ".astro/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
@@ -63,7 +63,17 @@ export default defineConfig([
   },
   {
     files: ["**/*.astro"],
-    rules: { ...typedAstroRules, "@typescript-eslint/no-unused-vars": "off" },
+    rules: {
+      ...typedAstroRules,
+      "@typescript-eslint/no-unused-vars": "off",
+      // astro-eslint-parser 3.x reports JSX returned by `.astro` templates as an intrinsic
+      // error type. `astro check` covers template typing, so ignore these false positives.
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-redundant-type-constituents": "off",
+    },
     languageOptions: { parserOptions: { project: true, tsconfigRootDir: import.meta.dirname } },
   },
   {
@@ -79,7 +89,13 @@ export default defineConfig([
       "better-tailwindcss/no-unknown-classes": [
         "error",
         {
-          ignore: ["^menu-active$", "^error-icon$", "^skip-link$", "^timeline-(item|line|filler)$"],
+          ignore: [
+            "^menu-active$",
+            "^error-icon$",
+            "^hi$",
+            "^skip-link$",
+            "^timeline-(item|line|filler)$",
+          ],
         },
       ],
     },

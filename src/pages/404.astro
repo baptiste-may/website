@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
-
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
 import Layout from "@/layouts/default.astro";
 ---
 
@@ -13,14 +13,14 @@ import Layout from "@/layouts/default.astro";
     <div class="hero-content w-full max-w-md flex-col items-center gap-0 p-8 sm:p-16 lg:p-24">
       <h2 class="mb-4 flex flex-wrap items-center justify-center gap-2 text-4xl">
         <span class="error-icon inline-flex">
-          <Icon name="solar:close-circle-bold" size={36} aria-hidden="true" />
+          <Icon name="solar:close-circle-bold" size="xl" />
         </span>
         Page introuvable
       </h2>
       <p class="text-center text-lg">Oups ! La page demandée n'existe pas.</p>
-      <a href="/" class="btn mt-8 btn-primary">
+      <Button to="/" variant="primary" class="mt-8">
         Retourner à l'accueil
-      </a>
+      </Button>
     </div>
   </div>
 </Layout>

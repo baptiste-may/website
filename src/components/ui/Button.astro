@@ -1,0 +1,116 @@
+---
+import Link from "@/components/ui/Link.astro";
+import type {
+  ButtonAppearance,
+  ButtonShape,
+  ButtonSize,
+  ButtonVariant,
+} from "@/components/ui/variants";
+
+const buttonVariants: Record<ButtonVariant, string> = {
+  neutral: "btn-neutral",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  accent: "btn-accent",
+  info: "btn-info",
+  success: "btn-success",
+  warning: "btn-warning",
+  error: "btn-error",
+  ghost: "btn-ghost",
+  link: "btn-link",
+};
+
+const buttonAppearances: Record<ButtonAppearance, string> = {
+  outline: "btn-outline",
+  dash: "btn-dash",
+  soft: "btn-soft",
+};
+
+const buttonSizes: Record<ButtonSize, string> = {
+  xs: "btn-xs",
+  sm: "btn-sm",
+  md: "btn-md",
+  lg: "btn-lg",
+  xl: "btn-xl",
+};
+
+const buttonShapes: Record<ButtonShape, string> = {
+  square: "btn-square",
+  circle: "btn-circle",
+  wide: "btn-wide",
+  block: "btn-block",
+};
+
+type Props = astroHTML.JSX.ButtonHTMLAttributes & {
+  to?: string;
+  scrollTo?: string;
+  variant?: ButtonVariant;
+  appearance?: ButtonAppearance;
+  size?: ButtonSize;
+  shape?: ButtonShape;
+  active?: boolean;
+  target?: astroHTML.JSX.HTMLAttributeAnchorTarget;
+  rel?: string;
+};
+
+const {
+  class: className,
+  "class:list": classList,
+  to,
+  scrollTo,
+  variant,
+  appearance,
+  size,
+  shape,
+  active = false,
+  type,
+  target,
+  rel,
+  ...props
+} = Astro.props;
+
+const classes = [
+  "btn",
+  variant && buttonVariants[variant],
+  appearance && buttonAppearances[appearance],
+  size && buttonSizes[size],
+  shape && buttonShapes[shape],
+  active && "btn-active",
+  className,
+  classList,
+];
+
+const href = to ?? scrollTo;
+const scrollTarget = to ? undefined : scrollTo;
+---
+
+{href ? (
+  <Link
+    to={href}
+    variant="plain"
+    target={target}
+    rel={rel}
+    class:list={classes}
+    {...props}
+    data-scroll-to={scrollTarget}
+  >
+    <slot />
+  </Link>
+) : (
+  <button {...props} type={type ?? "button"} class:list={classes}>
+    <slot />
+  </button>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-scroll-to]").forEach((element) => {
+    element.addEventListener("click", (event) => {
+      const target = element.dataset.scrollTo;
+      const lenis = (window as unknown as LenisWindow).lenis;
+      if (!target || !lenis) return;
+
+      if (element instanceof HTMLAnchorElement) event.preventDefault();
+      lenis.scrollTo(target);
+    });
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Icon from "@/components/ui/Icon.astro";
+---
+
+<div id="latest-projects" class="flex min-h-screen flex-col gap-4 py-32">
+  <CardTitle as="h3" class="mb-8 ml-4 justify-center text-2xl font-bold">
+    <Icon name="solar:window-frame-bold" size="lg" />
+    Mes derniers projets
+  </CardTitle>
+  <div class="grid flex-1 grid-cols-1 gap-4 md:grid-cols-3">
+    {Array(3)
+      .fill(null)
+      .map(() => (
+        <Card>
+          <CardBody>TODO</CardBody>
+        </Card>
+      ))}
+  </div>
+  <Button to="/projects" variant="primary" class="mx-auto mt-4 w-min min-w-sm">
+    <Icon name="solar:telescope-bold" />
+    Voir tous les projets
+  </Button>
+</div>

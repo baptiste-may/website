@@ -1,0 +1,28 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Tag extends HTMLTag = "div"> = Polymorphic<{ as: Tag; hover3d?: boolean }>;
+
+const {
+  class: className,
+  "class:list": classList,
+  hover3d = false,
+  as: Tag = hover3d ? "figure" : "div",
+  ...props
+} = Astro.props as Props<HTMLTag>;
+---
+
+{hover3d ? (
+  <div class="hover-3d">
+    <Tag {...props} class:list={["card", className, classList]}>
+      <slot />
+    </Tag>
+    {Array.from({ length: 8 }, () => (
+      <div />
+    ))}
+  </div>
+) : (
+  <Tag {...props} class:list={["card", className, classList]}>
+    <slot />
+  </Tag>
+)}

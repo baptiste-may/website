@@ -1,20 +1,27 @@
 ---
+import Card from "@/components/ui/card/Card.astro";
+import CardBody from "@/components/ui/card/CardBody.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Link from "@/components/ui/Link.astro";
+
 type Props = { sections: { id: string; label: string }[] };
 
 const { sections } = Astro.props;
 ---
 
-<nav aria-labelledby="toc-title" class="card bg-base-200 shadow-xl">
-  <div class="card-body gap-3">
-    <h2 id="toc-title" class="card-title text-xl">
+<Card as="nav" aria-labelledby="toc-title">
+  <CardBody class="gap-3">
+    <CardTitle as="h2" id="toc-title" class="text-xl">
       Sommaire
-    </h2>
+    </CardTitle>
     <ul class="menu w-full gap-1 p-0">
       {sections.map((section) => (
         <li>
-          <a href={`#${section.id}`}>{section.label}</a>
+          <Link to={`#${section.id}`} variant="plain">
+            {section.label}
+          </Link>
         </li>
       ))}
     </ul>
-  </div>
-</nav>
+  </CardBody>
+</Card>

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+
+  --color-primary: #1f6b45;
+  --color-primary-content: #f6ead8;
+  --color-secondary: #6dbb80;
+  --color-secondary-content: #1f3a2a;
+  --color-accent: #1f6b45;
+  --color-accent-content: #f6ead8;
+  --color-info-content: oklch(10% 0 0);
+  --color-warning-content: oklch(10% 0 0);
+  --color-error-content: oklch(10% 0 0);
+}
+
+.menu {
+  --menu-active-bg: var(--color-primary);
+  --menu-active-fg: var(--color-primary-content);
+}
+
+.label {
+  color: var(--color-base-content);
+}
+
+@utility link {
+  @apply text-primary no-underline hover:underline;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-base-content);
+  outline-offset: 2px;
+}
+
+@utility card {
+  @apply rounded-4xl bg-base-200 shadow-xl;
+}

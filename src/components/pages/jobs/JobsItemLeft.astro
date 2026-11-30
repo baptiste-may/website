@@ -1,7 +1,7 @@
 ---
-import type { JOBS_QUERY_RESULT } from "@/types/sanity-typegen";
+import type { CollectionEntry } from "astro:content";
 
-type Props = { job: JOBS_QUERY_RESULT[number] };
+type Props = { job: CollectionEntry<"jobs">["data"] };
 
 const { job } = Astro.props;
 
