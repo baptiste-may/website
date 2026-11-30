@@ -4,6 +4,7 @@ import HighlightText from "@astroanimate/core/HighlightText";
 import { Image } from "astro:assets";
 
 import avatar from "@/assets/avatar_without_bg.webp";
+import kiki from "@/assets/kiki.webp";
 import Button from "@/components/ui/Button.astro";
 import Card from "@/components/ui/card/Card.astro";
 import CardBody from "@/components/ui/card/CardBody.astro";
@@ -83,6 +84,18 @@ const jobs = [
     <figcaption class="absolute right-8 bottom-4 h-min w-min whitespace-nowrap text-base-100">
       Photographie par{" "}
       <Link to="https://www.instagram.com/kikiphoto__" target="_blank" class="text-secondary">
+        <div class="avatar">
+          <div class="w-6 rounded-full">
+            <Image
+              src={kiki}
+              alt="Portrait de Kikiphoto"
+              width={24}
+              height={24}
+              densities={[1, 2]}
+              loading="eager"
+            />
+          </div>
+        </div>
         Kikiphoto
       </Link>
     </figcaption>
